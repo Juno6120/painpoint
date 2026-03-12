@@ -11,7 +11,8 @@ export default function PainPointCard({ pain }: { pain: PainPoint }) {
   const router = useRouter();
 
   const toggleExpand = (e: React.MouseEvent) => {
-    e.stopPropagation(); // Prevents the card's main onClick from firing
+    e.preventDefault(); // Prevents any ancestor <a> / <Link> from navigating
+    e.stopPropagation(); // Prevents the card's own onClick from firing
     setIsExpanded((prev) => !prev);
   };
 
@@ -45,7 +46,7 @@ export default function PainPointCard({ pain }: { pain: PainPoint }) {
       {/* --- TITLE & INTERACTION ICON --- */}
       <div className="relative pr-6">
         <h3
-          className={`text-[15px] sm:text-base font-semibold leading-snug text-zinc-800 dark:text-zinc-100 group-hover:text-orange-500 transition-colors break-words whitespace-pre-wrap ${
+          className={`text-[15px] sm:text-base font-semibold leading-snug text-zinc-800 dark:text-zinc-100 group-hover:text-orange-500 transition-colors wrap-break-word whitespace-pre-wrap ${
             isExpanded ? "" : "line-clamp-2"
           }`}
         >
@@ -61,6 +62,7 @@ export default function PainPointCard({ pain }: { pain: PainPoint }) {
       {/* --- EXPAND / COLLAPSE TOGGLE --- */}
       {pain.title.length > 60 && (
         <button
+          type="button"
           onClick={toggleExpand}
           className="mt-1 flex items-center gap-1 text-xs font-semibold text-zinc-500 hover:text-orange-500 self-start transition-colors z-10 p-1 -ml-1 rounded"
           aria-expanded={isExpanded}

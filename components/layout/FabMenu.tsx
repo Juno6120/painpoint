@@ -31,15 +31,15 @@ export default function FabMenu({ onReportBug, onAbout }: FabMenuProps) {
 
   return (
     <>
-      {/* This is my main container pinned to the bottom left of the screen. */}
+      {/* This is my main container pinned to the bottom left of the screen. pointer-events-none so it never blocks taps when closed. */}
       <div
         ref={fabRef}
-        className="fixed bottom-8 left-8 z-[100] flex flex-col items-start gap-4"
+        className="fixed bottom-8 left-8 z-100 flex flex-col items-start gap-4 pointer-events-none"
       >
-        {/* I keep my menu buttons inside here and animate them based on my state. */}
+        {/* I keep my menu buttons inside here and animate them based on my state. pointer-events-auto restored so buttons are tappable when open. */}
         <div
           className={`
-          flex flex-col gap-3 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]
+          flex flex-col gap-3 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] pointer-events-auto
           ${isFabOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-95 pointer-events-none"}
         `}
         >
@@ -92,7 +92,7 @@ export default function FabMenu({ onReportBug, onAbout }: FabMenuProps) {
           </button>
         </div>
 
-        {/* My main floating action button that toggles everything on and off. */}
+        {/* My main floating action button that toggles everything on and off. pointer-events-auto so it stays tappable always. */}
         <button
           onClick={() => setIsFabOpen(!isFabOpen)}
           aria-expanded={isFabOpen}
@@ -105,7 +105,7 @@ export default function FabMenu({ onReportBug, onAbout }: FabMenuProps) {
       hover:scale-110 active:scale-90 
       transition-all duration-300 focus:outline-none 
       ring-4 ring-black/5 dark:ring-white/10
-      overflow-hidden group
+      overflow-hidden group pointer-events-auto
     "
         >
           {/* I threw in a subtle glow effect for when I hover over the button. */}
@@ -115,7 +115,7 @@ export default function FabMenu({ onReportBug, onAbout }: FabMenuProps) {
           <div
             className={`
       relative h-full w-full transition-transform duration-500 cubic-bezier(0.34, 1.56, 0.64, 1) 
-      ${isFabOpen ? "rotate-[45deg]" : "rotate-0"}
+      ${isFabOpen ? "rotate-45" : "rotate-0"}
     `}
           >
             <Image

@@ -129,14 +129,14 @@ export default function Home() {
         {/* This is my main dashboard content. I'm showing a personalized greeting and my primary call-to-action button. */}
         <main className="max-w-3xl mx-auto px-6 pt-32 pb-20 relative">
           <section className="w-full mb-10 text-center sm:text-left overflow-hidden">
-            <h1 className="text-5xl sm:text-6xl font-black tracking-tight mb-6 text-zinc-900 dark:text-white leading-[1.1] break-words">
+            <h1 className="text-5xl sm:text-6xl font-black tracking-tight mb-6 text-zinc-900 dark:text-white leading-[1.1] wrap-break-word">
               {profile?.display_name
                 ? `Hey, ${profile.display_name}.`
-                : "What’s slowing"}{" "}
+                : "What's slowing"}{" "}
               <br />
               <span className="text-orange-500">
                 {profile?.display_name
-                  ? "What’s the friction today?"
+                  ? "What's the friction today?"
                   : "you down?"}
               </span>
             </h1>
@@ -146,7 +146,7 @@ export default function Home() {
             </p>
           </section>
 
-          <div className="sticky top-24 z-40 mb-12 flex justify-center sm:justify-start pointer-events-none">
+          <div className="sticky top-24 z-30 mb-12 flex justify-center sm:justify-start pointer-events-none">
             <Link
               href={user ? "/pin/all?mode=new" : "/profiles/new?mode=signup"}
               className="pointer-events-auto inline-flex items-center justify-center gap-3 bg-zinc-900 dark:bg-white text-white dark:text-black font-bold text-lg py-4 px-8 rounded-full transition-all hover:scale-105 shadow-xl w-full sm:w-auto hover:bg-orange-500 dark:hover:bg-orange-500 hover:text-white"
@@ -197,7 +197,7 @@ export default function Home() {
                     <h3 className="text-zinc-900 dark:text-zinc-100 font-bold mb-1">
                       No pains pinned yet
                     </h3>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-[240px]">
+                    <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-60">
                       Everything is smooth sailing. Pin your PainPoint when it
                       arises.
                     </p>

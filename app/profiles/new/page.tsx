@@ -15,10 +15,6 @@ import {
   Loader2,
 } from "lucide-react";
 
-import FabMenu from "@/components/layout/FabMenu";
-import { AboutModal } from "@/components/modals/AboutModal";
-import { BugModal } from "@/components/modals/BugModal";
-
 // 1. We renamed your main export to a standard function component
 function ProfileFormContent() {
   const router = useRouter();
@@ -40,9 +36,6 @@ function ProfileFormContent() {
   } | null>(null);
 
   const [isSignUp, setIsSignUp] = useState(mode !== "login");
-
-  const [showBugModal, setShowBugModal] = useState(false);
-  const [showAboutModal, setShowAboutModal] = useState(false);
   const [user, setUser] = useState<any>(null);
 
   // I'm using these effects to sync the auth mode with the URL and fetch the user on mount.
@@ -180,7 +173,7 @@ function ProfileFormContent() {
   return (
     <main className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 flex flex-col justify-center p-4 sm:p-8 relative selection:bg-orange-500/30 transition-colors duration-300">
       {notification && (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-full max-w-sm animate-in fade-in slide-in-from-top-4 duration-300 px-4">
+        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-100 w-full max-w-sm animate-in fade-in slide-in-from-top-4 duration-300 px-4">
           <div
             className={`p-4 rounded-2xl border backdrop-blur-md flex items-start gap-3 shadow-2xl ${
               notification.type === "error"
@@ -208,23 +201,6 @@ function ProfileFormContent() {
           </div>
         </div>
       )}
-
-      {showBugModal && (
-        <BugModal
-          userEmail={user?.email || "Guest"}
-          onClose={() => setShowBugModal(false)}
-          setIsLoading={setLoading}
-        />
-      )}
-
-      {showAboutModal && (
-        <AboutModal onClose={() => setShowAboutModal(false)} />
-      )}
-
-      <FabMenu
-        onReportBug={() => setShowBugModal(true)}
-        onAbout={() => setShowAboutModal(true)}
-      />
 
       {/* I'm putting the logo and the back button in the header section. */}
       <div className="max-w-md w-full mx-auto mb-6 flex items-center justify-between px-2">

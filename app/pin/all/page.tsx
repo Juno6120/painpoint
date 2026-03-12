@@ -539,6 +539,15 @@ export default function PainPointsPage() {
     hasActiveFilter(filterDate) ||
     searchQuery !== "";
 
+  const isAnyModalOpen =
+    showLogoutModal ||
+    showBugModal ||
+    showAboutModal ||
+    isDeleteModalOpen ||
+    isFormModalOpen ||
+    isPermanentDeleteModalOpen ||
+    isRestoreModalOpen;
+
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 relative">
       <Suspense fallback={null}>
@@ -635,10 +644,12 @@ export default function PainPointsPage() {
         <AboutModal onClose={() => setShowAboutModal(false)} />
       )}
 
-      <FabMenu
-        onReportBug={() => setShowBugModal(true)}
-        onAbout={() => setShowAboutModal(true)}
-      />
+      {!isAnyModalOpen && (
+        <FabMenu
+          onReportBug={() => setShowBugModal(true)}
+          onAbout={() => setShowAboutModal(true)}
+        />
+      )}
 
       <Header user={user} onLogoutClick={() => setShowLogoutModal(true)} />
 
@@ -887,7 +898,7 @@ export default function PainPointsPage() {
                       </button>
                     )}
 
-                    <div className="flex-1 min-w-0 break-words">
+                    <div className="flex-1 min-w-0 wrap-break-word">
                       <EliminatedPoint
                         pain={pain}
                         formatDate={formatDate}
@@ -908,16 +919,18 @@ export default function PainPointsPage() {
         )}
       </main>
 
-      <button
-        onClick={handleOpenCreate}
-        className="fixed bottom-8 right-8 z-40 flex items-center justify-center w-14 h-14 bg-orange-500 text-white rounded-full shadow-2xl shadow-orange-500/40 hover:bg-orange-600 hover:scale-105 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:focus:ring-offset-black group"
-        aria-label="Pin New PainPoint"
-      >
-        <Pin
-          size={24}
-          className="transition-transform group-hover:-rotate-[-30deg] group-hover:scale-110"
-        />
-      </button>
+      {!isAnyModalOpen && (
+        <button
+          onClick={handleOpenCreate}
+          className="fixed bottom-8 right-8 z-40 flex items-center justify-center w-14 h-14 bg-orange-500 text-white rounded-full shadow-2xl shadow-orange-500/40 hover:bg-orange-600 hover:scale-105 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:focus:ring-offset-black group"
+          aria-label="Pin New PainPoint"
+        >
+          <Pin
+            size={24}
+            className="transition-transform group-hover:-rotate-[-30deg] group-hover:scale-110"
+          />
+        </button>
+      )}
     </div>
   );
 }
